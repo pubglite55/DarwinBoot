@@ -18,7 +18,9 @@
 #include "WindowSize.h"
 
 #define WINDOW_SIZE  SIZE_256MB
-#define BLOCK_SIZE   SIZE_2MB
+// 16 KiB XNU maps its image with 32 MiB L2 blocks, requiring
+// (physBase & 0x1ffffff) == (virtBase & 0x1ffffff); 32 MiB also satisfies 2 MiB alignment for 4K XNU.
+#define BLOCK_SIZE   SIZE_32MB
 #define MAX_SEGMENTS 64
 
 typedef struct {
